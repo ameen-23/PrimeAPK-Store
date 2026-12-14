@@ -45,3 +45,5 @@ For a direct link, paste an `<a href="YOUR_LINK">Sponsored</a>` in `ad-native`.
 ## Local test
 Create `.dev.vars` with ADMIN_PASSWORD=... and SESSION_SECRET=..., then
 `npx wrangler d1 execute primeapk --local --file=schema.sql && npm run dev`
+
+PrimeAPK Store deployment setup.
