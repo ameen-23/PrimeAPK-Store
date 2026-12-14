@@ -1,21 +1,159 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>PrimeAPK Admin</title><link rel="stylesheet" href="/style.css">
-<nav><a class="logo" href="/">♛ Prime<b>APK</b> Admin</a></nav><main>
-<div id="login" hidden><input id="pw" type="password" class="wide" placeholder="Admin password" autocomplete="current-password"><button id="go" class="primary">Sign in</button></div>
-<p id="msg" class="box" role="status">Loading…</p><progress id="bar" max="1" value="0" hidden></progress>
-<div id="panel" hidden><button id="statsBtn">Analytics</button> <button id="newBtn">New app</button> <button id="out">Sign out</button><div id="stats"></div>
-<h2 id="title">New app</h2>
-<input id="name" class="wide" placeholder="App name"><input id="pkg" class="wide" placeholder="Package ID (com.example.app)">
-<select id="kind"><option value="app">App</option><option value="game">Game</option></select><input id="category" class="wide" placeholder="Category / genre">
-<textarea id="description" class="wide" rows="4" placeholder="Description"></textarea>
-<input id="tags" class="wide" placeholder="Sections: trending,hot,editor,prereg">
-<label>Icon<input id="icon" type="file" class="wide" accept=".
-<label>Screenshots (up to 8, replaces old ones)<input id="shots" type="file" multiple class="wide" accept="image/*">.png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"></label>
-<label><input id="published" type="checkbox"> Published</label><br><button id="save" class="primary">Save app</button>
-<div id="vform" hidden><h3>Add a version</h3><p>Upload older versions first. The last one added shows as latest.</p>
-<input id="version" class="wide" placeholder="Version"><input id="android" class="wide" placeholder="Android requirement (e.g. 8.0+)"><input id="arch" class="wide" placeholder="Architecture (arm64-v8a, x86)">
-<textarea id="changelog" class="wide" placeholder="What’s new"></textarea>
-<label>APK or XAPK<input id="file" type="file" class="wide" accept=".apk,.xapk,application/vnd.android.package-archive,application/octet-stream"></label>
-<label>OBB (optional)<input id="obb" type="file" class="wide" accept=".obb,application/octet-stream"></label>
-<button id="addv" class="primary">Upload version</button><div id="versions"></div></div>
-<h2>Your apps</h2><div id="apps"></div></div></main><script src="/admin.js"></script></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrimeAPK Store Admin</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+body{font-family:Arial,sans-serif;margin:0;padding:15px;background:#f3f6fa;color:#172033}
+main{max-width:750px;margin:auto}
+input,select,textarea,button{box-sizing:border-box;font:inherit;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
+.wide{width:100%}
+button{cursor:pointer;background:#e5eaf2}
+.primary{background:#087e61;color:white;border:0}
+.box{background:white;padding:15px;margin:12px 0;border-radius:12px}
+#msg{padding:10px}
+#shotsPreview{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+#shotsPreview img{width:100px;height:100px;object-fit:cover;border-radius:8px}
+</style>
+</head>
+<body>
+
+<main>
+<nav>
+<a href="/">← Back to PrimeAPK Store</a>
+</nav>
+
+<section id="login" class="box">
+<h2>PrimeAPK Admin Login</h2>
+<input id="pw" class="wide" type="password"
+placeholder="Admin password" autocomplete="current-password">
+<button id="go" class="primary wide">Login</button>
+</section>
+
+<section id="panel" hidden>
+
+<h2>PrimeAPK Dashboard</h2>
+<div id="msg"></div>
+
+<progress id="bar" max="1" value="0" hidden></progress>
+
+<div class="box">
+<button id="statsBtn">View Statistics</button>
+<div id="stats"></div>
+</div>
+
+<div class="box">
+<button id="newBtn">New app</button>
+<button id="out">Sign out</button>
+
+<h3>App details</h3>
+
+<input id="name" class="wide" placeholder="App name">
+
+<input id="pkg" class="wide"
+placeholder="Package ID (com.example.app)">
+
+<select id="kind" class="wide">
+<option value="app">App</option>
+<option value="game">Game</option>
+</select>
+
+<input id="category" class="wide"
+placeholder="Category">
+
+<textarea id="description" class="wide"
+placeholder="Description"></textarea>
+
+<input id="tags" class="wide"
+placeholder="Tags: trending,hot,editor,preg">
+
+<label class="wide">
+<strong>App icon</strong>
+<input id="icon" type="file" class="wide"
+accept="image/*">
+</label>
+
+<hr>
+
+<h3>App screenshots</h3>
+
+<p>Select multiple images together. Existing screenshots will be preserved when you add more.</p>
+
+<input
+id="shots"
+type="file"
+multiple
+class="wide"
+accept="image/*">
+
+<div id="shotsPreview"></div>
+
+<button id="save" class="primary wide">Save app</button>
+
+<p>Save app versions first. The last one added shows as latest.</p>
+</div>
+
+<div class="box">
+<h3>Add app version</h3>
+
+<textarea id="android" class="wide"
+placeholder="Android requirement (e.g. 8.0+)"></textarea>
+
+<input id="version" class="wide"
+placeholder="Version number">
+
+<input id="arch" class="wide"
+placeholder="Architecture (e.g. arm64-v8a)">
+
+<textarea id="changelog" class="wide"
+placeholder="What's new?"></textarea>
+
+<label class="wide">
+APK / XAPK file
+<input id="file" type="file" class="wide"
+accept=".apk,.xapk,application/vnd.android.package-archive,application/octet-stream">
+</label>
+
+<label class="wide">
+OBB file (optional)
+<input id="obb" type="file" class="wide"
+accept=".obb,application/octet-stream">
+</label>
+
+<button id="addv" class="primary wide">Upload version</button>
+
+<h3>Existing versions</h3>
+<div id="versions"></div>
+</div>
+
+</section>
+</main>
+
+<script src="/admin.js"></script>
+
+<script>
+const shotsInput = document.getElementById('shots');
+const preview = document.getElementById('shotsPreview');
+
+shotsInput.addEventListener('change', function(){
+preview.innerHTML = '';
+
+Array.from(this.files).forEach(file => {
+if(!file.type.startsWith('image/')) return;
+
+const img = document.createElement('img');
+const url = URL.createObjectURL(file);
+
+img.src = url;
+img.alt = file.name;
+preview.appendChild(img);
+});
+});
+</script>
+
+</body>
+  </html>
+  
