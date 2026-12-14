@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>PrimeAPK Store | Admin</title>
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#172033;font:14px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{width:min(1080px,100%);margin:auto;padding:22px 16px 50px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 20px;border-bottom:1px solid #e5e9f0;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:13px;background:#087f5b;color:white;display:grid;place-items:center;font-weight:900;font-size:22px}
+.brand h1{font-size:19px;margin:0;color:#14251d;letter-spacing:.06em}
+.brand p{font-size:11px;color:#718096;margin:3px 0 0;letter-spacing:.12em}
+.pill{font-size:10px;letter-spacing:.1em;border:1px solid #dce5df;border-radius:30px;padding:7px 11px;color:#087f5b;background:#f0faf4}
+.card{background:#fff;border:1px solid #e5eaf0;border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 6px 24px #1720330a}
+.login-card{max-width:440px;margin:8vh auto 0;padding:26px}
+h2{font-size:25px;line-height:1.2;margin:0 0 8px;color:#172033}
+h3{font-size:14px;letter-spacing:.05em;margin:0 0 12px;color:#263b30}
+.sub,.hint{color:#718096}
+.sub{margin:0 0 20px}
+.eyebrow{font-size:10px;color:#087f5b;letter-spacing:.14em;font-weight:800;margin-bottom:9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{min-width:0}.field.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:700;color:#34443a;margin:0 0 7px}
+input,select,textarea{width:100%;min-height:44px;border:1px solid #d7dee7;border-radius:9px;background:#fff;color:#172033;padding:11px 12px;font:14px system-ui}
+textarea{min-height:90px;resize:vertical}
+input[type=file]{padding:8px;font-size:12px}
+input[type=checkbox]{width:17px;min-height:17px;accent-color:#087f5b;vertical-align:middle}
+.checkline{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #e2e8ef;border-radius:9px;background:#fafcfb}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+button{border:1px solid #087f5b;border-radius:9px;padding:11px 16px;background:#087f5b;color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;cursor:pointer}
+button.secondary{background:#fff;color:#087f5b;border-color:#cbded2}
+button.danger{background:#fff5f5;color:#a52828;border-color:#f0cccc}
+button:disabled{opacity:.55;cursor:wait}
+#msg{margin:12px 0;padding:11px 13px;border:1px solid #cce8d6;background:#f0faf4;border-radius:9px;color:#17613b;overflow-wrap:anywhere}
+.box{background:#fbfcfd;border:1px solid #e6ebf0;border-radius:11px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
+.box button{margin:8px 6px 0 0;padding:8px 10px;font-size:10px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.hint{font-size:12px;margin:5px 0 0}
+.divider{height:1px;background:#e7ebf0;margin:20px 0}
+progress{width:100%;height:8px;accent-color:#087f5b;margin-top:10px}
+a{color:#087f5b;text-decoration:none}
+@media(max-width:620px){.wrap{padding:14px 12px 35px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:15px}.top{align-items:flex-start}.brand h1{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">P</div><div><h1>PRIMEAPK STORE</h1><p>ADMIN CONTROL PANEL</p></div></div>
+ <span class="pill">SECURE ADMIN</span>
+</header>
+
+<section id="login" class="card login-card">
+ <div class="eyebrow">PRIMEAPK ACCESS</div>
+ <h2>Welcome back.</h2>
+ <p class="sub">Sign in to manage your apps and releases.</p>
+ <label for="pw">Admin password</label>
+ <input id="pw" type="password" placeholder="Enter your admin password" autocomplete="current-password">
+ <div class="actions"><button id="go" type="button">SIGN IN</button></div>
+</section>
+
+<div id="msg" role="status" aria-live="polite" hidden></div>
+
+<main id="panel" hidden>
+ <section class="card">
+  <div class="section-head"><div><div class="eyebrow">OVERVIEW</div><h2>Store dashboard</h2><p class="sub" style="margin:4px 0 0">Manage your catalogue and releases.</p></div><button id="out" class="secondary" type="button">SIGN OUT</button></div>
+  <div class="actions"><button id="newBtn" type="button">＋ CREATE APP</button></div>
+ </section>
+
+ <section class="card">
+  <div class="section-head"><h3>APP VAULT</h3><span class="pill">APP MANAGEMENT</span></div>
+  <div id="apps">Loading apps…</div>
+ </section>
+
+ <section class="card">
+  <div class="section-head"><div><h3 id="title">Build an app listing</h3><p class="hint">Enter the details visitors see in your store.</p></div></div>
+  <div class="grid">
+   <div class="field"><label for="name">App name</label><input id="name" placeholder="Example: Salah Reminder"></div>
+   <div class="field"><label for="pkg">Package name</label><input id="pkg" placeholder="com.example.app"></div>
+   <div class="field"><label for="kind">App type</label><select id="kind"><option value="app">App</option><option value="game">Game</option></select></div>
+   <div class="field"><label for="category">Category</label><input id="category" placeholder="Tools, Education, Games…"></div>
+   <div class="field full"><label for="description">App description</label><textarea id="description" placeholder="Write a short description…"></textarea></div>
+   <div class="field full"><label for="tags">Search tags</label><input id="tags" placeholder="android, utility, latest"></div>
+   <div class="field"><label for="icon">App icon</label><input id="icon" type="file" accept="image/*"></div>
+   <div class="field"><label for="shots">Screenshots (up to 8 total)</label><input id="shots" type="file" accept="image/*" multiple></div>
+   <div class="field full"><label class="checkline"><input id="published" type="checkbox"> Publish this app on the public store</label></div>
+  </div>
+  <div class="actions"><button id="save" type="button">SAVE LISTING</button></div>
+ </section>
+
+ <section id="vform" class="card" hidden>
+  <div class="section-head"><div><h3>RELEASE BAY</h3><p class="hint">Publish a new APK or XAPK release.</p></div><span class="pill">RELEASE</span></div>
+  <div class="grid">
+   <div class="field"><label for="version">Version number</label><input id="version" placeholder="1.0.0"></div>
+   <div class="field"><label for="android">Minimum Android</label><input id="android" placeholder="Android 8.0+"></div>
+   <div class="field"><label for="arch">Architecture</label><input id="arch" placeholder="arm64-v8a / universal"></div>
+   <div class="field"><label for="file">APK / XAPK file</label><input id="file" type="file" accept=".apk,.xapk"></div>
+   <div class="field full"><label for="obb">Optional OBB file</label><input id="obb" type="file"></div>
+   <div class="field full"><label for="changelog">What's new</label><textarea id="changelog" placeholder="Bug fixes and improvements…"></textarea></div>
+  </div>
+  <div class="actions"><button id="addv" type="button">PUBLISH RELEASE</button></div>
+  <progress id="bar" max="1" value="0" hidden></progress>
+  <div class="divider"></div><h3>RELEASE HISTORY & COMMUNITY</h3><div id="versions"></div>
+ </section>
+</main>
+</div>
+<script src="/admin.js"></script>
+</body>
+</html>
