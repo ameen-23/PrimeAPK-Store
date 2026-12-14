@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://primeapk-store.primeapkstore.workers.dev/sitemap.xml
