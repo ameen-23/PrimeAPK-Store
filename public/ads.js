@@ -43,16 +43,6 @@
     loadScript('https://bellnewyork.org/22/40ebb1607cd508d44b3715f86bd05f66', bannerSlot);
   }
 
-  // Popunder script (loads once per page visit)
-  if (!document.querySelector('script[data-primeapk-popunder]')) {
-    const popunder = document.createElement('script');
-    popunder.src = 'https://accountut.com/1/f116f7e92e684d0143c9b3143e85e3a4';
-    popunder.async = true;
-    popunder.setAttribute('data-cfasync', 'false');
-    popunder.setAttribute('data-primeapk-popunder', 'true');
-    document.head.appendChild(popunder);
-  }
-
   // Social bar script
   if (!document.querySelector('script[data-primeapk-socialbar]')) {
     const socialbar = document.createElement('script');
