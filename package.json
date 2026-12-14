@@ -1,0 +1,1 @@
+{"name":"primeapk-store","private":true,"type":"module","scripts":{"dev":"wrangler dev","deploy":"wrangler deploy","db":"wrangler d1 execute primeapk --remote --file=schema.sql"},"devDependencies":{"wrangler":"^4.45.0"}}

@@ -1,0 +1,22 @@
+{
+  "name": "primeapk-store",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": ["/api/*", "/dl/*", "/media/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "primeapk-store-db",
+      "database_id": "917b54e1-14a0-4157-9ebf-57417c76b8fe"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "FILES",
+      "id": "7068821645a34a78a8e777162f804d0f"
+    }
+  ]
+}
