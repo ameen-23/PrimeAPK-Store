@@ -52,4 +52,37 @@
     socialbar.setAttribute('data-primeapk-socialbar', 'true');
     document.body.appendChild(socialbar);
   }
+
+  // Adsterra Smartlink advertisement
+  const smartAd = document.createElement('div');
+  smartAd.style.cssText = `
+    margin:20px 0;
+    padding:18px;
+    border-radius:12px;
+    background:#17221a;
+    text-align:center;
+    border:1px solid #36a852;
+  `;
+
+  smartAd.innerHTML = `
+    <small style="color:#a5d6a7;">SPONSORED</small>
+    <h3 style="color:white;">Discover Something New!</h3>
+    <p style="color:#ccc;">
+      Check out this special offer from our advertising partner.
+    </p>
+    <a href="https://auctionr.org/4/2762b5243fb9c52e3e82b9cb5a1c0952"
+       target="_blank"
+       rel="sponsored nofollow noopener noreferrer"
+       style="display:inline-block;background:#36a852;color:white;
+       padding:12px 22px;border-radius:8px;text-decoration:none;
+       font-weight:bold;">
+       Visit Sponsored Offer
+    </a>
+  `;
+
+  const adPosition = document.getElementById('ad-native');
+  if (adPosition) {
+    adPosition.parentNode.insertBefore(smartAd, adPosition);
+  }
+
 })();
